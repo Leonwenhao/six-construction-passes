@@ -1,12 +1,29 @@
 # Six Construction Passes
 
-**A rigor add-on for agentic prompts.**
+**A task-agnostic rigor layer inspired by OpenAI's Cycle Double Cover proof prompt.**
+
+> OpenAI published a prompt it describes as leading GPT 5.6 Sol Ultra to a proof of the Cycle Double Cover Conjecture. What can the rest of us learn from how that prompt was constructed?
+
+## From a math-breakthrough prompt to a reusable framework
+
+OpenAI released the full two-page [prompt used for "A Proof of the Cycle Double Cover Conjecture"](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf). The document says this was the prompt given to GPT 5.6 Sol Ultra that led to its proof of the conjecture.
+
+The striking part is not only the mathematical target. The prompt is an execution architecture for difficult, long-horizon work: it defines the exact result, rejects attractive substitutes, preserves independent lines of attack, demands concrete mathematical artifacts, assigns adversarial review, and resists premature convergence.
+
+Six Construction Passes extracts that rigor and turns it into a reusable, model-agnostic method for coding, research, analysis, release engineering, and other agentic tasks.
+
+| Pattern in OpenAI's proof prompt | Generalized construction pass |
+| --- | --- |
+| Define the exact theorem and edge cases | Define the load-bearing terms |
+| Explicitly reject special cases and partial substitutes | Write the reject list |
+| Keep incompatible proof families alive independently | Preserve independent alternatives |
+| Use adversarial agents to inspect named proof failures | Run a named-failure self-audit |
+| Require lemmas, constructions, equations, or counterexamples | Require artifact currency |
+| Return only after audit, or state the exact remaining gap | Set stop conditions and an honest exit |
+
+The result is a framework for turning ambitious prompts into falsifiable execution contracts—especially when an output can look finished without actually satisfying the task.
 
 > Most agent prompts describe what success looks like. Six Construction Passes also defines what fake success looks like.
-
-Six Construction Passes is a model-agnostic framework for turning ambitious prompts into falsifiable execution contracts. It adds explicit definitions, rejected near-misses, independent alternatives, artifact requirements, named-failure audits, and honest stop conditions to an existing prompt.
-
-It is designed for long-running coding, research, analysis, release-engineering, and multi-agent work where an output can look finished without actually satisfying the task.
 
 ## The six passes
 
@@ -45,11 +62,11 @@ It is not:
 - An instruction to continue indefinitely or fabricate success.
 - An OpenAI product or officially endorsed methodology.
 
-## Lineage
+## Source and attribution
 
-This framework was inspired in part by the search discipline in OpenAI's publicly released [Cycle Double Cover prompt](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf). It generalizes several useful ideas—precise definitions, rejected substitutes, independent approaches, adversarial review, concrete artifacts, and resistance to premature convergence—into a task-agnostic prompt-construction method.
+Source of inspiration: OpenAI, [Prompt Used for "A Proof of the Cycle Double Cover Conjecture"](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf).
 
-This is an independent project and is not affiliated with or endorsed by OpenAI.
+This repository does not reproduce OpenAI's prompt. It generalizes several of its prompting patterns into an independent framework. Six Construction Passes is not affiliated with or endorsed by OpenAI.
 
 ## Limitations
 
